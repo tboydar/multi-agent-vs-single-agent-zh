@@ -35,10 +35,10 @@
 - **本地預覽**：直接用瀏覽器開啟 `index.html`；或在 repo 根目錄執行：
 
   ```bash
-  python3 -m http.server 8000
+  python3 -m http.server --bind 127.0.0.1 8000
   ```
 
-  再到瀏覽器開啟 `http://localhost:8000/`。
+  再到瀏覽器開啟 `http://127.0.0.1:8000/`。
 
 - **Markdown 學習資料**：依序閱讀 `docs/01` 到 `docs/05`，最後查閱 `docs/references.md`。
 
