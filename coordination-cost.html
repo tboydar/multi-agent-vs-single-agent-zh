@@ -5,10 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>協調成本解剖：平行處理的收益去哪了｜多代理 vs 單代理</title>
 <meta name="description" content="四種協調成本（token、rate limit、上下文割裂、同步瓶頸）的解剖，與平行收益成立的五個條件。">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'dark' && t !== 'light') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<link rel="canonical" href="https://tboydar.github.io/multi-agent-vs-single-agent-zh/coordination-cost.html">
+<meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="多代理 vs 單代理：深度研究">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="協調成本解剖：平行處理的收益去哪了｜多代理 vs 單代理">
+<meta property="og:description" content="四種協調成本（token、rate limit、上下文割裂、同步瓶頸）的解剖，與平行收益成立的五個條件。">
+<meta property="og:url" content="https://tboydar.github.io/multi-agent-vs-single-agent-zh/coordination-cost.html">
+<meta property="og:image" content="https://tboydar.github.io/multi-agent-vs-single-agent-zh/assets/img/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="多代理 vs 單代理：哪些工作多代理真的比單代理好？正反實證、協調成本、五問決策框架與任務分派範本。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="協調成本解剖：平行處理的收益去哪了｜多代理 vs 單代理">
+<meta name="twitter:description" content="四種協調成本（token、rate limit、上下文割裂、同步瓶頸）的解剖，與平行收益成立的五個條件。">
+<meta name="twitter:image" content="https://tboydar.github.io/multi-agent-vs-single-agent-zh/assets/img/og-card.png">
+<meta name="twitter:image:alt" content="多代理 vs 單代理：哪些工作多代理真的比單代理好？正反實證、協調成本、五問決策框架與任務分派範本。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js" defer></script>
 </head>
 <body>
 
@@ -25,6 +60,7 @@
     <a href="templates.html">範本</a>
     <a href="references.html">參考資料</a>
   </nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換至深色模式" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">深色</span></button>
 </header>
 
 <main class="wrap">

@@ -17,7 +17,10 @@
 - **協調成本解剖**：token、rate limit、上下文割裂、同步瓶頸四種成本的算法；
 - **互動式決策框架**：五問評分表 + 一票否決，直接回答「Discord 任務分派要不要開代理群」（答案：不需要，評分 3/10）；
 - **可複製範本**：單代理、主管–工人、扇出閘門的 prompt 與判定程式碼；
-- **雙格式內容**：HTML 適合線上閱讀，Markdown 適合離線閱讀與做筆記。
+- **雙格式內容**：HTML 適合線上閱讀，Markdown 適合離線閱讀與做筆記；
+- **分享卡與網站圖示**：每頁都有 canonical、Open Graph／Twitter Card 中繼資料與 1200×630 分享卡，並提供 SVG／PNG favicon、Apple Touch Icon 與 Web App Manifest；
+- **深色模式與列印樣式**：預設跟隨系統偏好，可手動切換並記住選擇；列印時自動展開動畫、隱藏導覽與頁尾，並在外部連結後附上網址；
+- **離線站點檢查**：`scripts/check_site.py` 驗證中繼資料、本地連結與錨點、圖示尺寸、sitemap、manifest 與主題樣式，CI 在每次 push 與 PR 自動執行。
 
 ## 核心結論（誠實版）
 
@@ -56,6 +59,17 @@
 
 - **Markdown 學習資料**：依序閱讀 `docs/01` 到 `docs/05`，最後查閱 `docs/references.md`。
 
+### 驗證網站
+
+需要 Python 3.10+（僅使用標準函式庫，不需安裝套件）；`node` 語法檢查為選用。
+
+```bash
+python3 scripts/check_site.py
+node --check assets/js/theme.js
+```
+
+`check_site.py` 會檢查六頁的 title／description／canonical、Open Graph 與 Twitter Card、favicon 與 manifest、所有本地 `href`／`src` 目標與頁內錨點、PNG 尺寸、`sitemap.xml`／`robots.txt`，以及 CSS 的深色模式、列印樣式與自訂變數。修改網站後請先在本機執行，CI 也會跑相同檢查。
+
 ## 文件地圖（docs/）
 
 | 檔案 | 內容 |
@@ -78,7 +92,17 @@
 ├── templates.html          範本：三種架構 + prompt 程式碼
 ├── references.html         參考資料
 ├── assets/
-│   └── css/style.css       全站樣式
+│   ├── css/style.css       全站樣式（含深色模式與列印樣式）
+│   ├── js/theme.js         深色模式切換、無障礙狀態與 localStorage 記憶
+│   └── img/                1200×630 分享卡、PNG 與 Apple Touch 圖示
+├── scripts/
+│   └── check_site.py       零第三方相依的站點檢查
+├── .github/workflows/
+│   └── ci.yml              push／PR 站點檢查（不部署 Pages）
+├── favicon.svg             SVG 網站圖示
+├── site.webmanifest        Web App Manifest
+├── sitemap.xml             六頁 sitemap
+├── robots.txt              爬蟲指引與 sitemap 位置
 ├── docs/                   Markdown 學習資料
 │   ├── 01-議題背景.md
 │   ├── 02-證據盤點.md
@@ -90,10 +114,12 @@
 └── .nojekyll               讓 GitHub Pages 停用 Jekyll 處理
 ```
 
-## GitHub Pages
+## GitHub Pages 與 CI
 
 公開網址：<https://tboydar.github.io/multi-agent-vs-single-agent-zh/><br>
-（來源：`main` 分支根目錄的靜態檔案，無需 build）
+（來源：`main` 分支根目錄的靜態檔案，無需 build；push 到 `main` 後由 GitHub Pages 既有流程自動部署）
+
+`.github/workflows/ci.yml` 只在 push 到 `main` 與 PR 時驗證主題腳本語法與站點檢查，不執行部署，避免與既有的分支部署來源衝突。網站全部使用相對路徑，因此可在 repo 子路徑或本機直接開啟。
 
 ## 授權
 
